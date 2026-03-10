@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chicken Breed Selector</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fef9f0;
+      color: #333;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 0 20px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      color: #c0392b;
+    }
+
+    header p {
+      color: #666;
+      margin-top: 6px;
+    }
+
+    .filters {
+      max-width: 900px;
+      margin: 0 auto 30px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .filters h2 {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      color: #555;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .filter-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .filter-group select {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fafafa;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .filter-group select:focus {
+      border-color: #c0392b;
+    }
+
+    .reset-btn {
+      margin-top: 16px;
+      padding: 8px 20px;
+      background: #c0392b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .reset-btn:hover { background: #a93226; }
+
+    .results-header {
+      max-width: 900px;
+      margin: 0 auto 14px;
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    .grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: #f0e6d3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-body h3 {
+      font-size: 1.1rem;
+      color: #c0392b;
+      margin-bottom: 6px;
+    }
+
+    .card-body p {
+      font-size: 0.85rem;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .tag-purpose  { background: #fde8e8; color: #c0392b; }
+    .tag-size     { background: #e8f4fd; color: #2980b9; }
+    .tag-egg      { background: #fef9e7; color: #d68910; }
+    .tag-climate  { background: #e8f8f5; color: #1a8a6e; }
+    .tag-temperament { background: #f4e6fd; color: #7d3c98; }
+
+    .no-results {
+      max-width: 900px;
+      margin: 40px auto;
+      text-align: center;
+      color: #999;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🐔 Chicken Breed Selector</h1>
+  <p>Find the perfect chicken breed for your flock</p>
+</header>
+
+<section class="filters">
+  <h2>Filter Breeds</h2>
+  <div class="filter-grid">
+    <div class="filter-group">
+      <label for="purpose">Purpose</label>
+      <select id="purpose">
+        <option value="">All purposes</option>
+        <option value="eggs">Eggs</option>
+        <option value="meat">Meat</option>
+        <option value="dual">Dual purpose</option>
+        <option value="ornamental">Ornamental</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="size">Size</label>
+      <select id="size">
+        <option value="">All sizes</option>
+        <option value="bantam">Bantam</option>
+        <option value="medium">Medium</option>
+        <option value="large">Large</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="egg-color">Egg Color</label>
+      <select id="egg-color">
+        <option value="">Any color</option>
+        <option value="white">White</option>
+        <option value="brown">Brown</option>
+        <option value="blue">Blue/Green</option>
+        <option value="dark">Dark brown</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="climate">Climate</label>
+      <select id="climate">
+        <option value="">Any climate</option>
+        <option value="cold">Cold hardy</option>
+        <option value="hot">Heat tolerant</option>
+        <option value="both">Both</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="temperament">Temperament</label>
+      <select id="temperament">
+        <option value="">Any temperament</option>
+        <option value="calm">Calm & friendly</option>
+        <option value="active">Active</option>
+        <option value="independent">Independent</option>
+      </select>
+    </div>
+  </div>
+  <button class="reset-btn" onclick="resetFilters()">Reset Filters</button>
+</section>
+
+<div class="results-header" id="results-count"></div>
+
+<div class="grid" id="breed-grid"></div>
+<div class="no-results" id="no-results" style="display:none">No breeds match your filters. Try adjusting your criteria.</div>
+
+<script>
+  const breeds = [
+    {
+      name: "Rhode Island Red",
+      emoji: "🐓",
+      desc: "One of the most popular American breeds, known for exceptional egg laying and hardiness.",
+      purpose: "dual",
+      size: "large",
+      eggColor: "brown",
+      climate: "both",
+      temperament: "calm",
+      eggsPerYear: "250–300"
+    },
+    {
+      name: "Leghorn",
+      emoji: "🐔",
+      desc: "The classic commercial egg-layer. Prolific white egg producer, lean and active.",
+      purpose: "eggs",
+      size: "medium",
+      eggColor: "white",
+      climate: "hot",
+      temperament: "active",
+      eggsPerYear: "280–320"
+    },
+    {
+      name: "Plymouth Rock",
+      emoji: "🐓",
+      desc: "A gentle, dual-purpose breed with distinctive barred plumage. Great for backyard flocks.",
+      purpose: "dual",
+      size: "large",
+      eggColor: "brown",
+      climate: "cold",
+      temperament: "calm",
+      eggsPerYear: "200–280"
+    },
+    {
+      name: "Australorp",
+      emoji: "🐔",
+      desc: "World record egg-layer. Glossy black feathers, docile personality, excellent in most climates.",
+      purpose: "eggs",
+      size: "large",
+      eggColor: "brown",
+      climate: "both",
+      temperament: "calm",
+      eggsPerYear: "250–300"
+    },
+    {
+      name: "Easter Egger",
+      emoji: "🥚",
+      desc: "Not a true breed but a hybrid known for laying colorful blue or green eggs. Very popular.",
+      purpose: "eggs",
+      size: "medium",
+      eggColor: "blue",
+      climate: "both",
+      temperament: "calm",
+      eggsPerYear: "200–280"
+    },
+    {
+      name: "Ameraucana",
+      emoji: "🐣",
+      desc: "True blue egg layers with a beard and muffs. Hardy and curious birds.",
+      purpose: "eggs",
+      size: "medium",
+      eggColor: "blue",
+      climate: "cold",
+      temperament: "active",
+      eggsPerYear: "150–200"
+    },
+    {
+      name: "Silkie",
+      emoji: "🐥",
+      desc: "Fluffy, silk-like feathers and incredibly gentle disposition. A favorite ornamental breed.",
+      purpose: "ornamental",
+      size: "bantam",
+      eggColor: "white",
+      climate: "both",
+      temperament: "calm",
+      eggsPerYear: "100–120"
+    },
+    {
+      name: "Buff Orpington",
+      emoji: "🐓",
+      desc: "Big, fluffy, and friendly. Excellent cold-hardy breed beloved by families and beginners.",
+      purpose: "dual",
+      size: "large",
+      eggColor: "brown",
+      climate: "cold",
+      temperament: "calm",
+      eggsPerYear: "180–200"
+    },
+    {
+      name: "Marans",
+      emoji: "🍫",
+      desc: "Famous for their strikingly dark chocolate-brown eggs. French origin, active foragers.",
+      purpose: "dual",
+      size: "large",
+      eggColor: "dark",
+      climate: "both",
+      temperament: "independent",
+      eggsPerYear: "150–200"
+    },
+    {
+      name: "Wyandotte",
+      emoji: "🐔",
+      desc: "Beautiful laced plumage and a rose comb that resists frostbite. Calm and productive.",
+      purpose: "dual",
+      size: "large",
+      eggColor: "brown",
+      climate: "cold",
+      temperament: "calm",
+      eggsPerYear: "200–240"
+    },
+    {
+      name: "Sussex",
+      emoji: "🐓",
+      desc: "Curious and alert birds that are great foragers. Reliable year-round egg production.",
+      purpose: "dual",
+      size: "large",
+      eggColor: "brown",
+      climate: "both",
+      temperament: "active",
+      eggsPerYear: "200–250"
+    },
+    {
+      name: "Brahma",
+      emoji: "🦕",
+      desc: "Gentle giants with feathered feet. Excellent cold-hardy breed, calm around children.",
+      purpose: "dual",
+      size: "large",
+      eggColor: "brown",
+      climate: "cold",
+      temperament: "calm",
+      eggsPerYear: "130–150"
+    },
+    {
+      name: "Cornish Cross",
+      emoji: "🍗",
+      desc: "The industry-standard meat breed. Rapid growth rate, broad breast, ready in 6–8 weeks.",
+      purpose: "meat",
+      size: "large",
+      eggColor: "brown",
+      climate: "both",
+      temperament: "calm",
+      eggsPerYear: "0"
+    },
+    {
+      name: "Polish",
+      emoji: "👑",
+      desc: "Recognizable by their spectacular crest of feathers. Lively and entertaining ornamental birds.",
+      purpose: "ornamental",
+      size: "medium",
+      eggColor: "white",
+      climate: "hot",
+      temperament: "active",
+      eggsPerYear: "100–150"
+    },
+    {
+      name: "Welsummer",
+      emoji: "🌻",
+      desc: "The classic farmyard rooster look. Lays speckled terracotta-brown eggs. Active forager.",
+      purpose: "eggs",
+      size: "medium",
+      eggColor: "dark",
+      climate: "both",
+      temperament: "independent",
+      eggsPerYear: "160–180"
+    },
+    {
+      name: "Serama",
+      emoji: "🐤",
+      desc: "The world's smallest chicken breed. Upright posture, confident attitude, great as a pet.",
+      purpose: "ornamental",
+      size: "bantam",
+      eggColor: "white",
+      climate: "hot",
+      temperament: "active",
+      eggsPerYear: "180–200"
+    }
+  ];
+
+  const eggColorLabel = { white: "White eggs", brown: "Brown eggs", blue: "Blue/Green eggs", dark: "Dark brown eggs" };
+  const climateLabel   = { cold: "Cold hardy", hot: "Heat tolerant", both: "Adaptable" };
+  const purposeLabel   = { eggs: "Egg layer", meat: "Meat", dual: "Dual purpose", ornamental: "Ornamental" };
+  const sizeLabel      = { bantam: "Bantam", medium: "Medium", large: "Large" };
+  const tempLabel      = { calm: "Calm", active: "Active", independent: "Independent" };
+
+  function buildCard(b) {
+    return `
+      <div class="card">
+        <div class="card-img">${b.emoji}</div>
+        <div class="card-body">
+          <h3>${b.name}</h3>
+          <p>${b.desc}</p>
+          ${b.eggsPerYear !== "0" ? `<p style="font-size:0.8rem;color:#888;">~${b.eggsPerYear} eggs/year</p>` : ''}
+          <div class="tags">
+            <span class="tag tag-purpose">${purposeLabel[b.purpose]}</span>
+            <span class="tag tag-size">${sizeLabel[b.size]}</span>
+            <span class="tag tag-egg">${eggColorLabel[b.eggColor]}</span>
+            <span class="tag tag-climate">${climateLabel[b.climate]}</span>
+            <span class="tag tag-temperament">${tempLabel[b.temperament]}</span>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function render() {
+    const purpose    = document.getElementById('purpose').value;
+    const size       = document.getElementById('size').value;
+    const eggColor   = document.getElementById('egg-color').value;
+    const climate    = document.getElementById('climate').value;
+    const temperament = document.getElementById('temperament').value;
+
+    const filtered = breeds.filter(b =>
+      (!purpose    || b.purpose    === purpose) &&
+      (!size       || b.size       === size) &&
+      (!eggColor   || b.eggColor   === eggColor) &&
+      (!climate    || b.climate    === climate || b.climate === 'both') &&
+      (!temperament || b.temperament === temperament)
+    );
+
+    // Fix climate filter: if user picks "cold" we also want breeds with "both"
+    // Already handled above by || b.climate === 'both'
+
+    const grid = document.getElementById('breed-grid');
+    const noRes = document.getElementById('no-results');
+    const count = document.getElementById('results-count');
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '';
+      noRes.style.display = 'block';
+      count.textContent = '';
+    } else {
+      noRes.style.display = 'none';
+      grid.innerHTML = filtered.map(buildCard).join('');
+      count.textContent = `Showing ${filtered.length} of ${breeds.length} breeds`;
+    }
+  }
+
+  function resetFilters() {
+    ['purpose','size','egg-color','climate','temperament'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    render();
+  }
+
+  document.querySelectorAll('select').forEach(s => s.addEventListener('change', render));
+
+  render();
+</script>
+</body>
+</html>
